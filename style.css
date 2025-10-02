@@ -1,0 +1,137 @@
+/* =========================
+   Kaja'N Swag - style.css
+   ========================= */
+
+/* --- Base / reset léger --- */
+* { box-sizing: border-box; }
+body {
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin: 0;
+  background: #fffaf6; /* light cream */
+  color: #222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* --- Brand colors --- */
+:root {
+  --ks-dark: #2f1f18;     /* deep brown / dark (header background) */
+  --ks-brown: #9b5a34;    /* main brown (accent) */
+  --ks-cream: #f3e3d0;    /* page cream background */
+  --ks-muted: #666666;    /* text muted */
+  --ks-cta: #e07a2b;      /* CTA orange / warm */
+}
+
+/* Header / Navbar */
+.bg-ks-dark { background: var(--ks-dark) !important; }
+.navbar .logo-header { height: 44px; object-fit: contain; }
+.brand-name { color: #f6efe6; font-weight:700; letter-spacing:0.3px; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(180deg, rgba(47,31,24,0.6), rgba(47,31,24,0.6)),
+              url('images/KAJANSWAG.png') center/cover no-repeat;
+  padding: 90px 0;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+.hero-logo { height: 72px; opacity: 0.95; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45)); }
+.hero-title { color: #fff; text-shadow: 0 6px 18px rgba(0,0,0,0.5); margin-bottom: 0.5rem; font-weight:800; }
+.hero-sub { color: #fff3e6; margin-bottom: 1.25rem; }
+
+/* Buttons globaux */
+.btn-cta { 
+  background: var(--ks-cta); 
+  border: none; 
+  color: #fff; 
+  font-weight: 600; 
+  border-radius: 6px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-cta:hover { 
+  background: #cf6a1f; 
+  transform: translateY(-2px);
+}
+
+.btn-outline-ks { 
+  border: 2px solid rgba(255,255,255,0.12); 
+  color: #fff; 
+}
+
+/* =======================
+   BOUTONS "ACHETER MAINTENANT"
+   ======================= */
+.btn-buy {
+  background: var(--ks-cta); /* harmonisé avec btn-cta */
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  transition: background 0.3s ease, transform 0.2s ease;
+  width: 100%;
+}
+
+.btn-buy:hover {
+  background: #cf6a1f;
+  transform: translateY(-2px);
+}
+
+/* Section titles */
+.section-title { color: var(--ks-dark); font-weight:700; }
+
+/* Product cards */
+.product-card {
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform .28s ease, box-shadow .28s ease;
+  background: linear-gradient(180deg, #f3e3d0, #fffaf0);
+}
+.product-card:hover { 
+  transform: translateY(-8px); 
+  box-shadow: 0 20px 40px rgba(184, 173, 27, 0.08); 
+}
+.product-card .card-img-top { width:100%; height:220px; object-fit:cover; display:block; }
+
+/* About */
+.bg-ks-cream { background: var(--ks-cream); }
+.about-list { list-style:none; padding-left:0; color:var(--ks-muted); }
+.about-list li { margin-bottom:0.6rem; }
+
+/* About images */
+.about-img { width:100%; height:140px; object-fit:cover; }
+
+/* Testimonials */
+.testimonial-quote { font-style: italic; font-size:1.05rem; color:#333; margin-bottom:0.5rem; }
+
+/* Footer */
+.footer-logo { height:40px; filter:brightness(0.95); }
+.bg-ks-dark { background: var(--ks-dark) !important; color:#fff; }
+footer p small { color: #d9d2c9; }
+
+/* Utility */
+.text-muted { color: var(--ks-muted) !important; }
+
+/* Responsive tweaks */
+@media (max-width: 992px) {
+  .hero { padding: 70px 0; min-height:50vh; }
+  .product-card .card-img-top { height:200px; }
+}
+@media (max-width: 576px) {
+  .hero { padding: 48px 0; min-height:40vh; }
+  .hero-title { font-size:1.5rem; }
+  .product-card .card-img-top { height:160px; }
+  .hero-sub { font-size:0.95rem; }
+  .navbar .brand-name { display:none; } 
+}
+
+/* small animation on load */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero, .product-card, .testimonial, .about-img { animation: fadeUp .6s ease both; }
